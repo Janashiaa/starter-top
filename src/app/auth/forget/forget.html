@@ -1,0 +1,42 @@
+<div class="screen">
+    <header>
+        <div class="left">
+            <div class="logo"></div>
+            <div class="webname">Pleance</div>
+        </div>
+        <div class="right">
+            <a href="../login/">⮜ &nbsp; &nbsp; Return</a>
+        </div>
+    </header>
+
+    <main>
+        <form>
+            <h1>Website Name</h1>
+            <h4>Password Reset</h4>
+            <div class="wrapper">
+                <label>Email</label>
+                <input type="text" placeholder="Enter your email" [readonly]="codeConfirmed">
+            </div>
+            <div class="wrapper" *ngIf="codeSent">
+                <label>Code</label>
+                <input type="text" placeholder="Enter code">
+            </div>
+            <button class="send_code" (click)="sendCode()" *ngIf="needSendCode">Send Code</button>
+            <div class="upper_buttons" *ngIf="codeSent">
+                <button class="restart" (click)="sendCode()">R</button>
+                <button class="proceed" (click)="confirmCode()">Confirm Code</button>
+            </div>
+            <div class="wrapper" *ngIf="codeConfirmed">
+                <label>New Password</label>
+                <input [type]="showPassword ? 'text' : 'password'" placeholder="Enter new password" id="pass" [(ngModel)]="password" name="password">
+            </div>
+            <div class="wrapper" *ngIf="codeConfirmed">
+                <label>Repeat New Password</label>
+                <input [type]="showPassword ? 'text' : 'password'" placeholder="Repeat new password" id="pass" [(ngModel)]="confirmpassword" name="confirmpassword">
+                <div class="toggle" (click)="togglePassword()" [class.hide]="showPassword"></div>
+            </div>
+            <button type="button" (click)="proceedReset()" *ngIf="codeConfirmed">Reset Password</button>
+            <a href="">terms & conditions</a>
+        </form>
+    </main>
+</div>

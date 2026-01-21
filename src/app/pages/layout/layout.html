@@ -1,0 +1,83 @@
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">Pleance</div>
+
+        <nav class="menu">
+            <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                <lucide-icon [img]="House" class="menuicon"></lucide-icon>
+                Home
+            </a>
+
+            <a routerLink="/evaluations" routerLinkActive="active">
+                <lucide-icon [img]="ClipboardCheck" class="menuicon"></lucide-icon>
+                Evaluations
+            </a>
+        </nav>
+
+        <nav class="bottom">
+            <button class="settings-btn" (click)="toggleSettings($event)" aria-label="Settings">
+                <svg class="gear-icon" [class.open]="settingsOpen" width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.17a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.17a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z">
+                    </path>
+                </svg>
+            </button>
+
+            <div class="sidebar-settings-cover" *ngIf="settingsOpen" (click)="closeSettings()"></div>
+
+            <div class="sidebar-settings-menu" *ngIf="settingsOpen" (click)="closeSettings()">
+                <a routerLink="/changepassword" (click)="closeMobileMenu()">
+                    <lucide-icon [img]="Lock" class="menuicon"></lucide-icon>
+                    Security
+                </a>
+
+                <a (click)="logout()">
+                    <lucide-icon [img]="LogOut" class="menuicon"></lucide-icon>
+                    Log Out
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <header class="mobile-header">
+        <span class="mobile-title">Pleance</span>
+
+        <button class="mobile-menu-btn" (click)="toggleMobileMenu()" aria-label="Open menu">
+            <lucide-icon [img]="Menu" class="menuicon"></lucide-icon>
+        </button>
+
+    </header>
+
+    <div class="mobile-menu-cover" *ngIf="mobileMenuOpen" (click)="closeMobileMenu()"></div>
+
+    <aside class="sidebar_mob" [class.open]="mobileMenuOpen">
+        <div class="sidebar_mob-header">
+            <span>Menu</span>
+            <button class="close-btn" (click)="closeMobileMenu()" aria-label="Close menu">
+                ✕
+            </button>
+        </div>
+
+        <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+            (click)="closeMobileMenu()">
+            <lucide-icon [img]="House" class="menuicon"></lucide-icon>
+            Home
+        </a>
+
+        <a routerLink="/evaluations" routerLinkActive="active" (click)="closeMobileMenu()">
+            <lucide-icon [img]="ClipboardCheck" class="menuicon"></lucide-icon>
+            Evaluations
+        </a>
+
+        <a (click)="logout(); closeMobileMenu()">
+            <lucide-icon [img]="LogOut" class="menuicon"></lucide-icon>
+            Log Out
+        </a>
+    </aside>
+
+    <main class="content">
+        <router-outlet></router-outlet>
+    </main>
+</div>

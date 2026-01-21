@@ -1,0 +1,36 @@
+<div class="screen">
+    <header>
+        <div class="left">
+            <div class="logo"></div>
+            <div class="webname">Pleance</div>
+        </div>
+        <div class="right">
+            <a href="https://pleance.com/" target="_blank">Visit Us</a>
+        </div>
+    </header>
+
+    <main>
+        <form (ngSubmit)="login()">
+            <h1>Website Name</h1>
+            <h4>Presented by pleance.com</h4>
+
+            <div class="wrapper">
+                <label>Email</label>
+                <input type="text" placeholder="Enter your email" [(ngModel)]="email" name="email">
+            </div>
+
+            <div class="wrapper">
+                <div class="wrapper-pass">
+                    <label>Password</label>
+                    <label class="forget" (click)="forget()">Forgot Password?</label>
+                </div>
+                <input [type]="showPassword ? 'text' : 'password'" placeholder="Enter your password"
+                    [(ngModel)]="password" name="password">
+                <div class="toggle" (click)="togglePassword()" [class.hide]="showPassword"></div>
+            </div>
+
+            <button type="submit">Login</button>
+            <a href="https://pleance.com/pages/policies/terms/terms.html" target="_blank">terms & conditions</a>
+        </form>
+    </main>
+</div>
